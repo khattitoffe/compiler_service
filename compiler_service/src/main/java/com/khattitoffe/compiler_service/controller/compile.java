@@ -3,6 +3,7 @@ import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import com.khattitoffe.compiler_service.entity.JavaFile;
@@ -78,6 +79,12 @@ public class compile {
         Map<String,String> compiler=compilerService.execute(JFile.getEmail());
         return ResponseEntity.ok().body(compiler);
     }
+
+    @GetMapping("/ping")
+    public ResponseEntity<String> ping() {
+        return ResponseEntity.ok("Compiler service is up and running 🚀");
+    }
+
 
     public MultipartFile download(String key,String bucket) throws IOException
     {
